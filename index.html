@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurano | Premier Construction & Home Services</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@700;900&display=swap');
+
+        :root {
+            --primary: #0ea5e9;
+            --primary-dark: #0284c7;
+            --primary-light: #7dd3fc;
+            --primary-rgb: 14, 165, 233;
+            --secondary: #0c4a6e;
+            --text-dark: #0f172a;
+            --text-light: #f8fafc;
+            --bg-light: #ffffff;
+            --bg-alt: #f1f5f9;
+            --glass: rgba(255, 255, 255, 0.8);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        section {
+            padding: 120px 5%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            padding: 15px 5%;
+            background: var(--glass);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(rgba(12, 74, 110, 0.7), rgba(12, 74, 110, 0.85)), 
+                        url('https://urtxkxyhbvspgnaokmwc.supabase.co/storage/v1/object/public/logos/website-images/MTN-2026-0007-hero-1772481356135.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 10%;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            line-height: 0.9;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 1s forwards 0.2s;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 1s forwards 0.4s;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            box-shadow: 0 0 30px rgba(14, 165, 233, 0.4);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 1s forwards 0.6s;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 45px rgba(14, 165, 233, 0.6);
+        }
+
+        /* About Section */
+        #about {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            border-radius: 12px;
+            box-shadow: 20px 20px 0 var(--primary-light);
+        }
+
+        .about-text h2 {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        /* Services Section */
+        #services {
+            background-color: var(--bg-alt);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-img {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+
+        .service-info {
+            padding: 30px;
+        }
+
+        .service-info h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        /* Statistics */
+        .stats-bar {
+            background: var(--secondary);
+            padding: 80px 5%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            text-align: center;
+            color: white;
+        }
+
+        .stat-item h3 {
+            font-size: 3.5rem;
+            margin-bottom: 5px;
+            color: var(--primary-light);
+        }
+
+        .stat-item p {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Testimonials */
+        #testimonials {
+            background: var(--bg-light);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .testimonial-card {
+            padding: 40px;
+            background: var(--bg-alt);
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: "“";
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 5rem;
+            color: var(--primary);
+            opacity: 0.2;
+            line-height: 1;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .user-info img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        .star-rating {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* CTA Section */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            padding: 100px 5%;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-banner h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-banner p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--secondary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Contact Section */
+        #contact {
+            background: var(--bg-light);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 100px;
+        }
+
+        .contact-info h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            margin-bottom: 25px;
+        }
+
+        .contact-item h4 {
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+        }
+
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        input, textarea {
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+        }
+
+        .submit-btn {
+            grid-column: span 2;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            padding: 80px 5% 40px;
+            background: #0a0a0a;
+            color: white;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            margin-bottom: 25px;
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-links h4 {
+            margin-bottom: 25px;
+            color: var(--primary-light);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .copyright {
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Keyframes */
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            #about, .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-form {
+                grid-template-columns: 1fr;
+            }
+            .full-width, .submit-btn {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="logo">
+            <img src="https://urtxkxyhbvspgnaokmwc.supabase.co/storage/v1/object/public/logos/f9ce7450-3098-400d-8cb3-634c4a0b8b78/3_transparent.png" alt="Kurano logo">
+        </div>
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#testimonials">Reviews</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Building Excellence.<br>Defining Luxury.</h1>
+            <p>High-performance construction and bespoke home services designed for longevity and aesthetic precision. From concept to completion, we build your vision.</p>
+            <a href="#contact" class="btn">START YOUR PROJECT</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container" style="display: grid; grid-template-columns: inherit; gap: inherit; align-items: inherit;">
+            <div class="about-image">
+                <img src="https://urtxkxyhbvspgnaokmwc.supabase.co/storage/v1/object/public/logos/website-images/MTN-2026-0007-about-1772481356135.png" alt="Kurano construction site">
+            </div>
+            <div class="about-text">
+                <h2>A Legacy of Integrity</h2>
+                <p>For over a decade, Kurano has stood as a beacon of quality in the construction industry. We don't just build structures; we curate environments where families thrive and businesses grow.</p>
+                <p>Our methodology combines traditional craftsmanship with cutting-edge construction technology. Every Kurano project is managed with rigorous attention to detail, transparent communication, and a commitment to delivering on time and on budget.</p>
+                <p>Whether it's a high-end residential build or a complex structural renovation, our team of master builders ensures that the final result exceeds every expectation.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-bar">
+        <div class="stat-item">
+            <h3>250+</h3>
+            <p>Projects Completed</p>
+        </div>
+        <div class="stat-item">
+            <h3>15+</h3>
+            <p>Years Experience</p>
+        </div>
+        <div class="stat-item">
+            <h3>12</h3>
+            <p>Design Awards</p>
+        </div>
+        <div class="stat-item">
+            <h3>100%</h3>
+            <p>Client Satisfaction</p>
+        </div>
+    </div>
+
+    <section id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Expertise</h2>
+                <p>Comprehensive home services tailored to modern living standards.</p>
+            </div>
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://urtxkxyhbvspgnaokmwc.supabase.co/storage/v1/object/public/logos/website-images/MTN-2026-0007-service-1-1772481356135.png" alt="Residential Construction">
+                    </div>
+                    <div class="service-info">
+                        <h3>Custom Home Building</h3>
+                        <p>Architectural excellence meets structural integrity. We build bespoke homes that reflect your unique lifestyle and personality.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://urtxkxyhbvspgnaokmwc.supabase.co/storage/v1/object/public/logos/website-images/MTN-2026-0007-service-2-1772481356135.png" alt="Home Renovation">
+                    </div>
+                    <div class="service-info">
+                        <h3>Structural Renovation</h3>
+                        <p>Reimagining existing spaces. From kitchen transformations to complete home overhauls, we modernize your living experience.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://urtxkxyhbvspgnaokmwc.supabase.co/storage/v1/object/public/logos/website-images/MTN-2026-0007-service-3-1772481356135.png" alt="Interior Finishing">
+                    </div>
+                    <div class="service-info">
+                        <h3>Interior Finishing</h3>
+                        <p>The details that define a home. Expert carpentry, tiling, and premium finishing that add lasting value and beauty.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Client Perspectives</h2>
+                <p>The standard of Kurano through the eyes of those we serve.</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="star-rating">★★★★★</div>
+                    <p>"The team at Kurano transformed our outdated 1980s ranch into a modern masterpiece. Their attention to structural detail was incredible."</p>
+                    <div class="user-info">
+                        <img src="https://ui-avatars.com/api/?name=James+Miller&background=0ea5e9&color=fff" alt="James Miller">
+                        <div>
+                            <strong>James Miller</strong>
+                            <p>Homeowner</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="star-rating">★★★★★</div>
+                    <p>"Working with Kurano was a seamless experience. Their project management is the best I've seen in the construction industry."</p>
+                    <div class="user-info">
+                        <img src="https://ui-avatars.com/api/?name=Sarah+Chen&background=0ea5e9&color=fff" alt="Sarah Chen">
+                        <div>
+                            <strong>Sarah Chen</strong>
+                            <p>Real Estate Developer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="star-rating">★★★★★</div>
+                    <p>"Quality that speaks for itself. They finished our custom build ahead of schedule and precisely on the budget we agreed upon."</p>
+                    <div class="user-info">
+                        <img src="https://ui-avatars.com/api/?name=Robert+Dawson&background=0ea5e9&color=fff" alt="Robert Dawson">
+                        <div>
+                            <strong>Robert Dawson</strong>
+                            <p>Property Manager</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cta-banner">
+        <div class="container">
+            <h2>Ready to build your legacy?</h2>
+            <p>Schedule a consultation with our senior project managers today and see how Kurano can elevate your next construction project.</p>
+            <a href="#contact" class="btn btn-white">GET A QUOTE</a>
+        </div>
+    </div>
+
+    <section id="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h2>Get in Touch</h2>
+                    <div class="contact-item">
+                        <h4>Office Location</h4>
+                        <p>1224 Construction Way, Suite 400<br>Skyline District, ST 90210</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>Direct Line</h4>
+                        <p>(555) 123-4567</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>Email Inquiries</h4>
+                        <p>build@kurano.com</p>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="john@example.com">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Project Type</label>
+                        <input type="text" placeholder="e.g. Custom Build, Renovation">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Message</label>
+                        <textarea rows="6" placeholder="Tell us about your project..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">SEND MESSAGE</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo">
+                    <img src="https://urtxkxyhbvspgnaokmwc.supabase.co/storage/v1/object/public/logos/f9ce7450-3098-400d-8cb3-634c4a0b8b78/3_transparent.png" alt="Kurano logo">
+                    <p style="color: #64748b; margin-top: 20px;">Setting the gold standard in modern construction and home services since 2008. Built for durability, designed for life.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Social</h4>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2024 Kurano Construction Group. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html></html>
